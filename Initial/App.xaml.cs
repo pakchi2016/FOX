@@ -19,6 +19,7 @@ namespace FOX
             DispatcherUnhandledException += OnDispatcherUnhandledException;
 
             // 将来ここに TQF / CentralCommand の初期化や e.Args の受け渡しを接続する
+            TQF.CentralCommand.Engege();
 
             var mainWindow = new MainWindow();
             mainWindow.Show();
