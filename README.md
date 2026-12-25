@@ -11,12 +11,14 @@
  * 起動とファイル運用：バックグラウンド常駐や重複起動は想定せず、App.xaml.cs の OnStartup から CentralCommand の初期化（エンコード登録や例外ハンドラ含む）を呼び出し、開くファイルを事前確認して他者が使用中なら警告を出して参照モードで開く。
 
 2. 全体構成（4つの層）
+
 | 層 | 主なクラス | 役割 |
 |---|---|---|
 | UI層 | MainWindow / CodeEditorView / CompletionPopup / UIManager | タブ1枚ごとに UserControl を持ち、補完は共通の Popup。変化を司令塔へ伝え、指示された表示を反映するだけ。 |
 | 司令塔 | CentralCommand（唯一のシングルトン） | すべての入口と出口。各クラスの組み立て、データ更新、処理順の制御だけを担当する。 |
 | データ棚 | Logistics（Editor / FileIO などの状態クラス） | 純粋なデータ置き場。値を書き込むのは CentralCommand だけ。 |
 | 解析・機能層 | CodeTalker / スコープ解析 / 各 IFoxFeature | CentralCommand も UI も知らない独立クラス群。引数で受け取った情報から結果を返すだけ。 |
+
 3. 毎イベントの処理の流れ
  * 受け取る：UI が検知したイベント（入力・カーソル移動・改行・} 入力・確定など）を CentralCommand が1本で受け取り、Logistics を更新する（保管は string）。
  * 1回だけ解析する：保存済みの文字列を .AsSpan()（ReadOnlySpan<char>）で CodeTalker へ通してフラットなトークン列に切り分け、続けて Stack で {} と () を追うスコープ解析にかける。出来上がる共通の設計図が ParsedDocument（トークン・ScopeKind・型・変数・有効範囲）。
