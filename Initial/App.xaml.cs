@@ -19,7 +19,7 @@ namespace FOX
             DispatcherUnhandledException += OnDispatcherUnhandledException;
 
             // 将来ここに TQF / CentralCommand の初期化や e.Args の受け渡しを接続する
-            TQF.CentralCommand.Engege();
+            TQF.CentralCommand.Engage(e.Args);
 
             var mainWindow = new MainWindow();
             mainWindow.Show();
@@ -28,7 +28,7 @@ namespace FOX
         protected override void OnExit(ExitEventArgs e)
         {
             // 将来ここに排他ロック解放やバックアップログの確定処理を接続する
-
+            Disengage();
             base.OnExit(e);
         }
 
