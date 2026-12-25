@@ -28,7 +28,7 @@ namespace FOX
         protected override void OnExit(ExitEventArgs e)
         {
             // 将来ここに排他ロック解放やバックアップログの確定処理を接続する
-            Disengage();
+            TQF.CentralCommand.Disengage();
             base.OnExit(e);
         }
 
