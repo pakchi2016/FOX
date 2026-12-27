@@ -1,6 +1,8 @@
-﻿using System.IO;
+﻿using System.Buffers;
+using System.IO;
 using System.Reflection;
 using System.Security.Policy;
+using System.Text;
 using System.Windows.Controls;
 using System.Windows.Forms;
 using System.Windows.Media.Media3D;
@@ -47,17 +49,33 @@ namespace FOX.Hexagram
         // 不足するファイルをデプロイするメソッド
         private void DeploymentSettings()
         {
-            string[] assemblyFiles = Assembly.GetExecutingAssembly().GetManifestResourceNames().Where(a => a.StartsWith("FOX.Library") && a.EndsWith(".ini")).ToArray();
+            var assembly = Assembly.GetExecutingAssembly();
+            string[] assemblyFiles = assembly.GetManifestResourceNames().Where(a => a.StartsWith("FOX.Library") && a.EndsWith(".ini")).ToArray();
             string[] preFiles = Directory.GetFiles(FOX_PATH).Where(p => p.EndsWith(".ini")).ToArray();
 
-            foreach(string preFile in preFiles.Select(p => Path.GetFileName(p)))
+            foreach (string NewFile in assemblyFiles.Where(s => !preFiles.Any(t => t.EndsWith(s[12..]))))
             {
-                foreach (var assemblyFile in assemblyFiles.Select(a => a[12..]))
-                {
-
-                }
+                using Stream stream = assembly.GetManifestResourceStream(NewFile) ?? throw new FileNotFoundException($"埋め込みリソースが見つかりません: {NewFile}");
+                using var fileStream = File.Create(FOX_PATH);
+                stream.CopyTo(fileStream);
             }
 
+            foreach(string ExistsFile in assemblyFiles.Where(s => preFiles.Any(t => t.EndsWith(s[12..]))))
+            {
+                string preFile = preFiles.FirstOrDefault(s => s.EndsWith(ExistsFile[12..])) ?? throw new FileNotFoundException($"展開済みファイルが見つかりません: {ExistsFile[12..]}");
+                using Stream stream = assembly.GetManifestResourceStream(ExistsFile) ?? throw new FileNotFoundException($"埋め込みリソースが見つかりません: {ExistsFile}");
+                using StreamReader reader = new StreamReader(stream);
+
+
+                StringBuilder sb = new();
+                while(reader.ReadLine() is string line)
+                {
+                    if (line.Trim().IndexOf('#') is int count and not 0) line = line[..count] ?? line;
+                        else continue;
+                    sb.Append(line.ToString() + ',');
+                }
+
+            }
 
 
             IEnumerable<Index> assemblyParams = assemblyFiles.Select(a => Decipher(a));
