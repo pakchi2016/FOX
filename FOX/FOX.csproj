@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Library\Format.ini" />
+    <None Remove="Library\GlobalSettings.ini" />
+    <None Remove="Library\Intellisense.ini" />
+    <None Remove="Library\ProgramPattern.ini" />
+    <None Remove="Library\Syntax.ini" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Library\Format.ini" />
+    <EmbeddedResource Include="Library\GlobalSettings.ini" />
+    <EmbeddedResource Include="Library\Intellisense.ini" />
+    <EmbeddedResource Include="Library\ProgramPattern.ini" />
+    <EmbeddedResource Include="Library\Syntax.ini" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+  </ItemGroup>
+
+</Project>
