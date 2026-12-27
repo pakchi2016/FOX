@@ -1,166 +1,202 @@
-﻿using System.Buffers;
-using System.IO;
-using System.Reflection;
-using System.Security.Policy;
+﻿using System.IO;
 using System.Text;
-using System.Windows.Controls;
-using System.Windows.Forms;
-using System.Windows.Media.Media3D;
-using static FOX.Hexagram.Grimoire.Index;
 
 namespace FOX.Hexagram
 {
-    public class Grimoire
+    public readonly record struct ConfigValue(string Value, bool IsQuoted = false);
+    public static class Lovecraft
     {
-        public readonly record struct Index(string FileName, List<BookMarkInfo> BookMark)
+        /// <summary>
+        /// 設定ファイルを読み込んでパースするメソッド
+        /// </summary>
+        public static Dictionary<string, ConfigValue[]> Decipher(StreamReader reader)
         {
-            public Index(string _fileName, string[] Param) : this(_fileName, new List<BookMarkInfo>(Param.Select(b => new BookMarkInfo(b.Split(':'))))) { }
-        }
-        public readonly record struct BookMarkInfo(string Setting, string Value)
-        {
-            public BookMarkInfo(string[] args) : this(args[0], args[1]) { }
-        }
-        private static string HOME_PATH = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        private static string Default_PATH = Path.Combine(HOME_PATH, "FOX");
-        private string ini = Path.Combine(Default_PATH, "path.ini");
-        public string FOX_PATH { get; private set; } = Default_PATH;
-
-        public Grimoire()
-        {
-            Initialize();
-
-        }
-        // 初期化メソッド
-        public void Initialize()
-        {
-            Directory.CreateDirectory(Default_PATH);
-            if (File.Exists(ini))
+            StringBuilder sb = new();
+            while (reader.ReadLine() is string line)
             {
-                FOX_PATH = File.ReadAllText(ini);
-            }
-            else
-            {
-                
+                ReadOnlySpan<char> span = line.AsSpan();
+                bool inQuotes = false;
+                int commentIndex = -1;
 
-
-            }
-        }
-
-        // 不足するファイルをデプロイするメソッド
-        private void DeploymentSettings()
-        {
-            var assembly = Assembly.GetExecutingAssembly();
-            string[] assemblyFiles = assembly.GetManifestResourceNames().Where(a => a.StartsWith("FOX.Library") && a.EndsWith(".ini")).ToArray();
-            string[] preFiles = Directory.GetFiles(FOX_PATH).Where(p => p.EndsWith(".ini")).ToArray();
-
-            foreach (string NewFile in assemblyFiles.Where(s => !preFiles.Any(t => t.EndsWith(s[12..]))))
-            {
-                using Stream stream = assembly.GetManifestResourceStream(NewFile) ?? throw new FileNotFoundException($"埋め込みリソースが見つかりません: {NewFile}");
-                using var fileStream = File.Create(FOX_PATH);
-                stream.CopyTo(fileStream);
-            }
-
-            foreach(string ExistsFile in assemblyFiles.Where(s => preFiles.Any(t => t.EndsWith(s[12..]))))
-            {
-                string preFile = preFiles.FirstOrDefault(s => s.EndsWith(ExistsFile[12..])) ?? throw new FileNotFoundException($"展開済みファイルが見つかりません: {ExistsFile[12..]}");
-                using Stream stream = assembly.GetManifestResourceStream(ExistsFile) ?? throw new FileNotFoundException($"埋め込みリソースが見つかりません: {ExistsFile}");
-                using StreamReader reader = new StreamReader(stream);
-
-
-                StringBuilder sb = new();
-                while(reader.ReadLine() is string line)
+                for (int i = 0; i < span.Length; i++)
                 {
-                    if (line.Trim().IndexOf('#') is int count and not 0) line = line[..count] ?? line;
-                        else continue;
-                    sb.Append(line.ToString() + ',');
+                    char c = span[i];
+                    // エスケープ（\"）を考慮したい場合は直前が '\' でないかを見る
+                    if (c == '"' && (i == 0 || span[i - 1] != '\\'))
+                    {
+                        inQuotes = !inQuotes;
+                    }
+                    else if (c == '#' && !inQuotes)
+                    {
+                        // クォーテーションの「外側」で # を見つけたらコメント開始位置として確定
+                        commentIndex = i;
+                        break;
+                    }
                 }
 
+                if (commentIndex >= 0) span = span[..commentIndex];
+
+                span = span.Trim();
+                if (!span.IsEmpty) sb.Append(span).Append('\n');
             }
 
+            var result = new Dictionary<string, List<ConfigValue>>();
+            int pos = 0;
+            ParseBlock(sb.ToString().AsSpan(), ref pos, "", result);
 
-            IEnumerable<Index> assemblyParams = assemblyFiles.Select(a => Decipher(a));
-            if (assemblyParams == null) return;
-
-            
-            IEnumerable<Index> FileParams = preFiles.Select(p => Decipher(p));
-            if (FileParams == null) return;
-
-            foreach(Index AssemblyIndex in assemblyParams)
-            {
-                    
-            }
-
-        }
-        private Index Decipher(string FullName)
-        {
-            string[] Lines;
-            string FileName;
-            if(FullName.StartsWith("FOX"))
-            {
-                using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(FullName);
-                using StreamReader reader = new StreamReader(stream);
-                Lines = reader.ReadToEnd().Split("\r\n");
-                FileName = FullName.Split('.')[2];
-            }
-            else
-            {
-                Lines = File.ReadLines(FullName).ToArray();
-                FileName = Path.GetFileNameWithoutExtension(FullName);
-            }
-            return new Index(FileName, Lines.Select(line =>
-            {
-                string returnLine = line;
-                
-                if (returnLine.IndexOf('#') is int count and >= 0) returnLine = returnLine.Substring(0, count - 1);
-                if (string.IsNullOrWhiteSpace(returnLine)) returnLine = "";
-                return returnLine;
-                
-            }).Where(line => line != "").ToArray());
-
+            return result.ToDictionary(kv => kv.Key, kv => kv.Value.ToArray());
         }
 
-        public bool ChangeFoxPath(string newPath)
+
+        /// <summary>
+        /// Decipherのヘルパーメソッド
+        /// </summary>
+        private static void ParseBlock(ReadOnlySpan<char> span, ref int pos, string currentPath, Dictionary<string, List<ConfigValue>> result)
         {
-            if (string.IsNullOrWhiteSpace(newPath)) return false;
+            int tokenStart = pos;
 
-            // パスを正規化
-            string normalizedNew = Path.TrimEndingDirectorySeparator(Path.GetFullPath(newPath));
-            string normalizedOld = string.IsNullOrEmpty(FOX_PATH) ? string.Empty : Path.TrimEndingDirectorySeparator(Path.GetFullPath(FOX_PATH));
-
-            // 移動先と移動元が同じなら何もしない
-            if (string.Equals(normalizedNew, normalizedOld, StringComparison.OrdinalIgnoreCase)) return false;
-
-            // 1. 移動先フォルダを用意する
-            Directory.CreateDirectory(normalizedNew);
-
-            // 2. 変更元が存在するときだけ、path.ini を除いたファイルをコピーする
-            if (!string.IsNullOrEmpty(normalizedOld) && Directory.Exists(normalizedOld))
+            while (pos < span.Length)
             {
-                string normalizedIni = Path.GetFullPath(ini);
-                foreach (string filePath in Directory.GetFiles(normalizedOld))
+                char c = span[pos];
+
+                if (c == '{')
                 {
-                    if (string.Equals(Path.GetFullPath(filePath), normalizedIni, StringComparison.OrdinalIgnoreCase)) continue;
+                    // '{' の直前にある文字列をキー名として取得
+                    string key = span[tokenStart..pos].Trim().ToString();
+                    pos++; // '{' をスキップ
 
-                    string destPath = Path.Combine(normalizedNew, Path.GetFileName(filePath));
-                    // 移動先に既にある設定を誤って潰さないようスキップ（上書きしたいなら overwrite: true）
-                    if (!File.Exists(destPath)) File.Copy(filePath, destPath);
+                    string nextPath = string.IsNullOrEmpty(currentPath) ? key : $"{currentPath}.{key}";
+
+                    // 子ブロックを再帰的に解析
+                    ParseBlock(span, ref pos, nextPath, result);
+
+                    // 子ブロックが終わった位置から次のトークンを開始
+                    tokenStart = pos;
+                }
+                else if (c == '}')
+                {
+                    // '}' の直前までに子ブロックが無く、中身（値）が書かれていた場合
+                    ReadOnlySpan<char> rawValue = span[tokenStart..pos].Trim();
+                    if (!rawValue.IsEmpty && !string.IsNullOrEmpty(currentPath))
+                    {
+                        if (!result.TryGetValue(currentPath, out var list))
+                        {
+                            list = [];
+                            result[currentPath] = list;
+                        }
+
+                        // 改行ごとに分割し、空行を除外して追加
+                        foreach (Range lineRange in rawValue.Split('\n'))
+                        {
+                            ReadOnlySpan<char> line = rawValue[lineRange].Trim();
+
+                            // 2. さらにカンマ ',' で分割（1要素だけの行でもそのまま1回ループする）
+                            foreach (Range itemRange in line.Split(','))
+                            {
+                                ReadOnlySpan<char> item = line[itemRange].Trim();
+                                bool isQuoted = item.Length >= 2 && item[0] == '"' && item[^1] == '"';
+                                if (isQuoted) item = item[1..^1];
+                                list.Add(new ConfigValue(item.ToString(), isQuoted));
+                            }
+                        }
+                    }
+
+
+                    pos++; // '}' をスキップ
+                    return; // 現在の階層を終了して親へ戻る
+                }
+                else
+                {
+                    pos++;
                 }
             }
-
-            // 3. コピー成功後に ini を更新する
-            if (Path.GetDirectoryName(ini) is { Length: > 0 } iniDir) Directory.CreateDirectory(iniDir);
-            File.WriteAllText(ini, normalizedNew);
-
-            // 4. 最後にメモリ上のパスを更新する
-            FOX_PATH = normalizedNew;
-            return true;
         }
-        
 
-        public void GetDefaultPath()
+        public static Dictionary<string, ConfigValue[]> MergeConfig(Dictionary<string, ConfigValue[]> newTemplate, Dictionary<string, ConfigValue[]> oldUserConfig)
         {
-            Directory.CreateDirectory(Default_PATH);
+            // 1. 新しいテンプレートをコピーして土台にする（新規項目のデフォルト値がすべて入る）
+            var merged = new Dictionary<string, ConfigValue[]>(newTemplate);
 
+            // 2. 古い設定を走査し、新しいテンプレートにも存在するキーだけ値を上書きする
+            foreach (var (key, oldValues) in oldUserConfig)
+            {
+                if (merged.ContainsKey(key)) merged[key] = oldValues;
+            }
+
+            return merged;
+        }
+
+
+        /// <summary>
+        /// ツリー構造を表すデータクラス
+        /// </summary>
+        private sealed class ConfigNode
+        {
+            public Dictionary<string, ConfigNode> Children { get; } = new();
+            public ConfigValue[]? Values { get; set; }
+        }
+
+        public static void Save(string filePath, Dictionary<string, ConfigValue[]> config)
+        {
+            // 1. ドット区切りのキーを階層ツリーに組み立てる
+            var root = new ConfigNode();
+            foreach (var (fullKey, values) in config)
+            {
+                string[] parts = fullKey.Split('.');
+                var current = root;
+
+                foreach (string part in parts)
+                {
+                    if (!current.Children.TryGetValue(part, out var next))
+                    {
+                        next = new ConfigNode();
+                        current.Children[part] = next;
+                    }
+                    current = next;
+                }
+
+                current.Values = values;
+            }
+
+            // 2. ツリーを再帰的に走査して文字列（StringBuilder）へ書き出す
+            var sb = new StringBuilder();
+            WriteChildren(root, sb, indentLevel: 0);
+            string text = sb.ToString();
+            File.WriteAllText(filePath, text, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+        }
+
+        private static void WriteChildren(ConfigNode node, StringBuilder sb, int indentLevel)
+        {
+            static string Format(ConfigValue v) => v.IsQuoted ? $"\"{v.Value}\"" : v.Value;
+
+            string indent = new(' ', indentLevel * 4); // スペース4つでインデント
+
+            foreach (var (name, child) in node.Children)
+            {
+                // 子ノード（入れ子）がある場合
+                if (child.Children.Count > 0)
+                {
+                    sb.AppendLine($"{indent}{name} {{");
+                    WriteChildren(child, sb, indentLevel + 1);
+                    sb.AppendLine($"{indent}}}");
+                }
+                // 末端（値のみ）の場合
+                else if (child.Values is { Length: > 0 } values)
+                {
+                    // 値が1つなら1行で出力: Key { Value }
+                    if (values.Length == 1) sb.AppendLine($"{indent}{name} {{ {Format(values[0])} }}");
+                    else
+                    {
+                        // 値が複数なら複数行で出力
+                        sb.AppendLine($"{indent}{name} {{");
+                        string innerIndent = new(' ', (indentLevel + 1) * 4);
+                        foreach (ConfigValue val in values) sb.AppendLine($"{innerIndent}{Format(val)}");
+                        sb.AppendLine($"{indent}}}");
+                    }
+                }
+                // 値が空配列の場合
+                else sb.AppendLine($"{indent}{name} {{ }}");
+            }
         }
     }
 }
