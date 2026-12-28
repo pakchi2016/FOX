@@ -3,6 +3,7 @@ using System.Text;
 
 namespace FOX.Hexagram
 {
+    public readonly record struct Index(string Tome, ConfigNode Arcana);
     public readonly record struct ConfigValue(string Value, bool IsQuoted = false);
 
     /// <summary>
