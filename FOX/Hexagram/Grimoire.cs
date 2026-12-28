@@ -17,7 +17,6 @@ namespace FOX.Hexagram
 
             }
         }
-        public readonly record struct Index(string Tome, Dictionary<string, ConfigValue[]> Arcana);
 
         public Grimoire()
         {
