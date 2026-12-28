@@ -3,17 +3,6 @@ using System.Text;
 
 namespace FOX.Hexagram
 {
-    public readonly record struct Index(string Tome, ConfigNode Arcana);
-    public readonly record struct ConfigValue(string Value, bool IsQuoted = false);
-
-    /// <summary>
-    /// 階層構造をそのまま辞書として辿れる設定ノード
-    /// </summary>
-    public sealed class ConfigNode : Dictionary<string, ConfigNode>
-    {
-        public ConfigValue[] Values { get; set; } = [];
-    }
-
     public static class Lovecraft
     {
         /// <summary>
