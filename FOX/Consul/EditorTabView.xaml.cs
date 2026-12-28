@@ -14,11 +14,11 @@ using System.Windows.Shapes;
 namespace FOX.Consul
 {
     /// <summary>
-    /// TabControl.xaml の相互作用ロジック
+    /// EditorTabView.xaml の相互作用ロジック
     /// </summary>
-    public partial class TabControl : UserControl
+    public partial class EditorTabView : UserControl
     {
-        public TabControl()
+        public EditorTabView()
         {
             InitializeComponent();
         }
