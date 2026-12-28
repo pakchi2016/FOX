@@ -21,7 +21,6 @@ namespace FOX.Hexagram
                 DEFAULT_PATH = Path.Combine(HOME_PATH, "FOX");
                 INI_PATH = Path.Combine(DEFAULT_PATH, "path.ini");
                 FOX_PATH = DEFAULT_PATH;
-
             }
         }
 
@@ -29,7 +28,6 @@ namespace FOX.Hexagram
         {
             Initialize();
             DeploymentSettings();
-
         }
         // 初期化メソッド
         public void Initialize()
@@ -42,6 +40,7 @@ namespace FOX.Hexagram
             }
             Directory.CreateDirectory(PATH_LIST.FOX_PATH);
         }
+        public Dictionary<string, ConfigNode> Tome = new();
 
         // 不足するファイルをデプロイするメソッド
         private void DeploymentSettings(string NewFOXPATH = "")
@@ -81,6 +80,7 @@ namespace FOX.Hexagram
             }
             foreach (Index tome in index)
             {
+                Tomes[tome.Tome] = tome.Arcana;
                 Lovecraft.Save(Path.Combine(PATH_LIST.FOX_PATH, tome.Tome), tome.Arcana);
             }
         }
