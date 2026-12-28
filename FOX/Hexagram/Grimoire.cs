@@ -3,6 +3,13 @@ using System.Reflection;
 
 namespace FOX.Hexagram
 {
+    public readonly record struct Index(string Tome, ConfigNode Arcana);
+    public readonly record struct ConfigValue(string Value, bool IsQuoted = false);
+    public sealed class ConfigNode : Dictionary<string, ConfigNode>
+    {
+        public ConfigValue[] Values { get; set; } = [];
+    }
+    
     public class Grimoire
     {
         public static class PATH_LIST
