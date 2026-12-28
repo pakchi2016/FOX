@@ -119,30 +119,70 @@ namespace FOX.Hexagram
         }
 
         public static ConfigNode MergeConfig(ConfigNode newTemplate, ConfigNode oldUserConfig)
+{
+    ConfigNode merged = new();
+
+    // 1. テンプレートにあるキーを土台にする
+    foreach (var (key, templateChild) in newTemplate)
+    {
+        if (oldUserConfig.TryGetValue(key, out var oldChild))
         {
-            ConfigNode merged = new();
+            bool templateHasChildren = templateChild.Count > 0;
+            bool oldHasChildren = oldChild.Count > 0;
+            bool templateIsEmpty = !templateHasChildren && templateChild.Values.Length == 0;
 
-            foreach (var (key, templateChild) in newTemplate)
+            if (templateHasChildren)
             {
-                if (oldUserConfig.TryGetValue(key, out var oldChild))
-                {
-                    merged[key] = templateChild.Count > 0
-                        ? MergeConfig(templateChild, oldChild)
-                        : new ConfigNode
-                        {
-                            // 構造（子ノード有無）が変わっていた場合はテンプレート側を採用
-                            Values = oldChild.Count == 0 ? oldChild.Values : templateChild.Values
-                        };
-                }
-                else
-                {
-                    merged[key] = templateChild;
-                }
+                // テンプレートが親ブロックなら、子階層も再帰的にマージする
+                merged[key] = oldHasChildren
+                    ? MergeConfig(templateChild, oldChild)
+                    : Clone(templateChild);
             }
-
-            return merged;
+            else if (oldHasChildren)
+            {
+                // テンプレート側が空ブロック { } のままなら、ユーザーが足した子項目を残す
+                merged[key] = templateIsEmpty
+                    ? Clone(oldChild)
+                    : Clone(templateChild);
+            }
+            else
+            {
+                // 両方とも値ブロックなら、ユーザーの設定値を引き継ぐ
+                merged[key] = new ConfigNode { Values = oldChild.Values.ToArray() };
+            }
         }
+        else
+        {
+            merged[key] = Clone(templateChild);
+        }
+    }
 
+    // 2. テンプレートに無い「ユーザー独自のキー」も残す
+    foreach (var (key, oldChild) in oldUserConfig)
+    {
+        if (!merged.ContainsKey(key))
+        {
+            merged[key] = Clone(oldChild);
+        }
+    }
+
+    return merged;
+}
+
+private static ConfigNode Clone(ConfigNode source)
+{
+    ConfigNode copy = new()
+    {
+        Values = source.Values.ToArray()
+    };
+
+    foreach (var (key, child) in source)
+    {
+        copy[key] = Clone(child);
+    }
+
+    return copy;
+}
         public static void Save(string filePath, ConfigNode root)
         {
             StringBuilder sb = new();
