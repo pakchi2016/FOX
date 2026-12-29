@@ -10,7 +10,6 @@
 
   <ItemGroup>
     <None Remove="Library\Format.ini" />
-    <None Remove="Library\GlobalSettings.ini" />
     <None Remove="Library\Intellisense.ini" />
     <None Remove="Library\ProgramPattern.ini" />
     <None Remove="Library\Syntax.ini" />
@@ -18,7 +17,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Library\Format.ini" />
-    <EmbeddedResource Include="Library\GlobalSettings.ini" />
+    <EmbeddedResource Include="Library\GlobalSettings.json" />
     <EmbeddedResource Include="Library\Intellisense.ini" />
     <EmbeddedResource Include="Library\ProgramPattern.ini" />
     <EmbeddedResource Include="Library\Syntax.ini" />
