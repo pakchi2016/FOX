@@ -1,108 +1,123 @@
 {
-  "csharp": {
-    "displayName": "C#",
-    "versions": {
-      "csharp-14": "C# 14 (.NET 10)",
-      "csharp-13": "C# 13 (.NET 9)",
-      "csharp-12": "C# 12 (.NET 8)",
-      "csharp-11": "C# 11 (.NET 7)",
-      "csharp-10": "C# 10 (.NET 6)",
-      "csharp-7.3": "C# 7.3 (.NET Framework 4.8 / Roslyn)",
-      "csharp-5-csc": "C# 5 (Windows標準 csc.exe / .NET Framework 4.x)"
-    }
-  },
-  "fsharp": {
-    "displayName": "F#",
-    "versions": {
-      "fsharp-10": "F# 10 (.NET 10)",
-      "fsharp-9": "F# 9 (.NET 9)",
-      "fsharp-8": "F# 8 (.NET 8)"
-    }
-  },
-  "vbnet": {
-    "displayName": "Visual Basic (.NET)",
-    "versions": {
-      "vb-16.9": "VB 16.9 (.NET 8 / 9 / 10)",
-      "vb-16.0": "VB 16.0 (.NET Framework 4.8 / Roslyn)",
-      "vb-11-vbc": "VB 11 (Windows標準 vbc.exe / .NET Framework 4.x)"
-    }
-  },
-  "vba": {
-    "displayName": "VBA (Visual Basic for Applications)",
-    "versions": {
-      "vba-7.1": "VBA 7.1 (Office 2013 - 2024 / Microsoft 365)",
-      "vba-7.0": "VBA 7.0 (Office 2010)"
-    }
-  },
-  "vbs": {
-    "displayName": "VBScript",
-    "versions": {
-      "vbs-5.8-wsh": "VBScript 5.8 (Windows標準 cscript.exe / wscript.exe)"
-    }
-  },
-  "python": {
-    "displayName": "Python",
-    "versions": {
-      "python-3.14": "Python 3.14",
-      "python-3.13": "Python 3.13",
-      "python-3.12": "Python 3.12",
-      "python-3.11": "Python 3.11",
-      "python-3.10": "Python 3.10"
-    }
-  },
-  "java": {
-    "displayName": "Java",
-    "versions": {
-      "java-25": "Java 25 (LTS)",
-      "java-21": "Java 21 (LTS)",
-      "java-17": "Java 17 (LTS)",
-      "java-11": "Java 11 (LTS)",
-      "java-8": "Java 8 (LTS)"
-    }
-  },
-  "javascript": {
-    "displayName": "JavaScript",
-    "versions": {
-      "es2025": "ECMAScript 2025 (ES16)",
-      "es2024": "ECMAScript 2024 (ES15)",
-      "es2023": "ECMAScript 2023 (ES14)",
-      "es2022": "ECMAScript 2022 (ES13)",
-      "es2015": "ECMAScript 2015 (ES6)",
-      "jscript-5.8-wsh": "JScript 5.8 (Windows標準 cscript.exe / wscript.exe)",
-      "jscript-net-jsc": "JScript .NET (Windows標準 jsc.exe)"
-    }
-  },
-  "cmd": {
-    "displayName": "コマンドプロンプト (Batch)",
-    "versions": {
-      "cmd-win11": "Windows 11 (cmd.exe)",
-      "cmd-win10": "Windows 10 (cmd.exe)"
-    }
-  },
-  "powershell": {
-    "displayName": "PowerShell",
-    "versions": {
-      "pwsh-7.5": "PowerShell 7.5",
-      "pwsh-7.4": "PowerShell 7.4 (LTS)",
-      "powershell-5.1": "Windows PowerShell 5.1 (標準搭載)"
-    }
-  },
-  "bash": {
-    "displayName": "Bash",
-    "versions": {
-      "bash-5.2": "GNU Bash 5.2",
-      "bash-5.1": "GNU Bash 5.1",
-      "bash-4.4": "GNU Bash 4.4",
-      "bash-3.2": "GNU Bash 3.2 (macOS標準)"
-    }
-  },
-  "awk": {
-    "displayName": "AWK",
-    "versions": {
-      "gawk-5.3": "GNU AWK (gawk) 5.3",
-      "gawk-5.2": "GNU AWK (gawk) 5.2",
-      "mawk-1.3": "mawk 1.3.4",
-      "nawk": "nawk (BSD / One True AWK)"
+  "schemaVersion": 1,
+  "languages": {
+    "csharp": {
+      "displayName": "C#",
+      "defaultVersion": "csharp-14",
+      "versions": {
+        "csharp-14": { "displayName": "C# 14 (.NET 10)" },
+        "csharp-13": { "displayName": "C# 13 (.NET 9)" },
+        "csharp-12": { "displayName": "C# 12 (.NET 8)" },
+        "csharp-11": { "displayName": "C# 11 (.NET 7)" },
+        "csharp-10": { "displayName": "C# 10 (.NET 6)" },
+        "csharp-7.3": { "displayName": "C# 7.3 (.NET Framework 4.8 / Roslyn)" },
+        "csharp-5-csc": { "displayName": "C# 5 (Windows標準 csc.exe / .NET Framework 4.x)" }
+      }
+    },
+    "fsharp": {
+      "displayName": "F#",
+      "defaultVersion": "fsharp-10",
+      "versions": {
+        "fsharp-10": { "displayName": "F# 10 (.NET 10)" },
+        "fsharp-9": { "displayName": "F# 9 (.NET 9)" },
+        "fsharp-8": { "displayName": "F# 8 (.NET 8)" }
+      }
+    },
+    "vbnet": {
+      "displayName": "Visual Basic (.NET)",
+      "defaultVersion": "vb-16.9",
+      "versions": {
+        "vb-16.9": { "displayName": "VB 16.9 (.NET 8 / 9 / 10)" },
+        "vb-16.0": { "displayName": "VB 16.0 (.NET Framework 4.8 / Roslyn)" },
+        "vb-11-vbc": { "displayName": "VB 11 (Windows標準 vbc.exe / .NET Framework 4.x)" }
+      }
+    },
+    "vba": {
+      "displayName": "VBA (Visual Basic for Applications)",
+      "defaultVersion": "vba-7.1",
+      "versions": {
+        "vba-7.1": { "displayName": "VBA 7.1 (Office 2013 - 2024 / Microsoft 365)" },
+        "vba-7.0": { "displayName": "VBA 7.0 (Office 2010)" }
+      }
+    },
+    "vbs": {
+      "displayName": "VBScript",
+      "defaultVersion": "vbs-5.8-wsh",
+      "versions": {
+        "vbs-5.8-wsh": { "displayName": "VBScript 5.8 (Windows標準 cscript.exe / wscript.exe)" }
+      }
+    },
+    "python": {
+      "displayName": "Python",
+      "defaultVersion": "python-3.14",
+      "versions": {
+        "python-3.14": { "displayName": "Python 3.14" },
+        "python-3.13": { "displayName": "Python 3.13" },
+        "python-3.12": { "displayName": "Python 3.12" },
+        "python-3.11": { "displayName": "Python 3.11" },
+        "python-3.10": { "displayName": "Python 3.10" }
+      }
+    },
+    "java": {
+      "displayName": "Java",
+      "defaultVersion": "java-25",
+      "versions": {
+        "java-25": { "displayName": "Java 25 (LTS)" },
+        "java-21": { "displayName": "Java 21 (LTS)" },
+        "java-17": { "displayName": "Java 17 (LTS)" },
+        "java-11": { "displayName": "Java 11 (LTS)" },
+        "java-8": { "displayName": "Java 8 (LTS)" }
+      }
+    },
+    "javascript": {
+      "displayName": "JavaScript",
+      "defaultVersion": "es2025",
+      "versions": {
+        "es2025": { "displayName": "ECMAScript 2025 (ES16)" },
+        "es2024": { "displayName": "ECMAScript 2024 (ES15)" },
+        "es2023": { "displayName": "ECMAScript 2023 (ES14)" },
+        "es2022": { "displayName": "ECMAScript 2022 (ES13)" },
+        "es2015": { "displayName": "ECMAScript 2015 (ES6)" },
+        "jscript-5.8-wsh": { "displayName": "JScript 5.8 (Windows標準 cscript.exe / wscript.exe)" },
+        "jscript-net-jsc": { "displayName": "JScript .NET (Windows標準 jsc.exe)" }
+      }
+    },
+    "cmd": {
+      "displayName": "コマンドプロンプト (Batch)",
+      "defaultVersion": "cmd-win11",
+      "versions": {
+        "cmd-win11": { "displayName": "Windows 11 (cmd.exe)" },
+        "cmd-win10": { "displayName": "Windows 10 (cmd.exe)" }
+      }
+    },
+    "powershell": {
+      "displayName": "PowerShell",
+      "defaultVersion": "pwsh-7.5",
+      "versions": {
+        "pwsh-7.5": { "displayName": "PowerShell 7.5" },
+        "pwsh-7.4": { "displayName": "PowerShell 7.4 (LTS)" },
+        "powershell-5.1": { "displayName": "Windows PowerShell 5.1 (標準搭載)" }
+      }
+    },
+    "bash": {
+      "displayName": "Bash",
+      "defaultVersion": "bash-5.2",
+      "versions": {
+        "bash-5.2": { "displayName": "GNU Bash 5.2" },
+        "bash-5.1": { "displayName": "GNU Bash 5.1" },
+        "bash-4.4": { "displayName": "GNU Bash 4.4" },
+        "bash-3.2": { "displayName": "GNU Bash 3.2 (macOS標準)" }
+      }
+    },
+    "awk": {
+      "displayName": "AWK",
+      "defaultVersion": "gawk-5.3",
+      "versions": {
+        "gawk-5.3": { "displayName": "GNU AWK (gawk) 5.3" },
+        "gawk-5.2": { "displayName": "GNU AWK (gawk) 5.2" },
+        "mawk-1.3": { "displayName": "mawk 1.3.4" },
+        "nawk": { "displayName": "nawk (BSD / One True AWK)" }
+      }
     }
   }
 }
