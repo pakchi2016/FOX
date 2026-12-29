@@ -1,27 +1,25 @@
 {
-  "Alazif": {
-    "Name": "ALAZIF",
-    "FileName": "GetSetting.json",
-    "Invocation": "That is not dead which can eternal lie And with strange aeons even death may die."
-  },
-  "Celaeno": {
-    "Name": "CELAENO",
-    "FileName": "Intellisense.json",
-    "Invocation": "Beware the knowledge of the Great Library, for it was not meant for mortal minds."
-  },
-  "Eibon": {
-    "Name": "EIBON",
-    "FileName": "Syntax.json",
-    "Invocation": "In the archaic tongue of Hyperborea are written the rites of Tsathoggua and the gates between worlds."
-  },
-  "Pnakotic": {
-    "Name": "PNAKOTIC",
-    "FileName": "Format.json",
-    "Invocation": "Forged before the dawn of mankind, preserving the elder lore of Lomar and the Great Race of Yith."
-  },
-  "Lemegeton": {
-    "Name": "LEMEGETON",
-    "FileName": "ProgramPattern.json",
-    "Invocation": "Thee I invoke, the Bornless one.\r\nThee that didst create the Earth and the Heavens: Thee that didst create the Night and the Day."
+  "schemaVersion": 1,
+  "grimoires": {
+    "alazif": {
+      "fileName": "GetSetting.json",
+      "invocation": "That is not dead which can eternal lie And with strange aeons even death may die."
+    },
+    "celaeno": {
+      "fileName": "Intellisense.json",
+      "invocation": "Beware the knowledge of the Great Library, for it was not meant for mortal minds."
+    },
+    "eibon": {
+      "fileName": "Syntax.json",
+      "invocation": "In the archaic tongue of Hyperborea are written the rites of Tsathoggua and the gates between worlds."
+    },
+    "pnakotic": {
+      "fileName": "Format.json",
+      "invocation": "Forged before the dawn of mankind, preserving the elder lore of Lomar and the Great Race of Yith."
+    },
+    "lemegeton": {
+      "fileName": "ProgramPattern.json",
+      "invocation": "Thee I invoke, the Bornless one.\nThee that didst create the Earth and the Heavens: Thee that didst create the Night and the Day."
+    }
   }
 }
