@@ -1,0 +1,122 @@
+{
+  "languages": [
+    {
+      "key": "csharp",
+      "displayName": "C#",
+      "versions": [
+        { "key": "csharp-14", "displayName": "C# 14 (.NET 10)" },
+        { "key": "csharp-13", "displayName": "C# 13 (.NET 9)" },
+        { "key": "csharp-12", "displayName": "C# 12 (.NET 8)" },
+        { "key": "csharp-11", "displayName": "C# 11 (.NET 7)" },
+        { "key": "csharp-10", "displayName": "C# 10 (.NET 6)" },
+        { "key": "csharp-7.3", "displayName": "C# 7.3 (.NET Framework 4.8 / Roslyn)" },
+        { "key": "csharp-5-csc", "displayName": "C# 5 (Windows標準 csc.exe / .NET Framework 4.x)" }
+      ]
+    },
+    {
+      "key": "fsharp",
+      "displayName": "F#",
+      "versions": [
+        { "key": "fsharp-10", "displayName": "F# 10 (.NET 10)" },
+        { "key": "fsharp-9", "displayName": "F# 9 (.NET 9)" },
+        { "key": "fsharp-8", "displayName": "F# 8 (.NET 8)" }
+      ]
+    },
+    {
+      "key": "vbnet",
+      "displayName": "Visual Basic (.NET)",
+      "versions": [
+        { "key": "vb-16.9", "displayName": "VB 16.9 (.NET 8 / 9 / 10)" },
+        { "key": "vb-16.0", "displayName": "VB 16.0 (.NET Framework 4.8 / Roslyn)" },
+        { "key": "vb-11-vbc", "displayName": "VB 11 (Windows標準 vbc.exe / .NET Framework 4.x)" }
+      ]
+    },
+    {
+      "key": "vba",
+      "displayName": "VBA (Visual Basic for Applications)",
+      "versions": [
+        { "key": "vba-7.1", "displayName": "VBA 7.1 (Office 2013 - 2024 / Microsoft 365)" },
+        { "key": "vba-7.0", "displayName": "VBA 7.0 (Office 2010)" }
+      ]
+    },
+    {
+      "key": "vbs",
+      "displayName": "VBScript",
+      "versions": [
+        { "key": "vbs-5.8-wsh", "displayName": "VBScript 5.8 (Windows標準 cscript.exe / wscript.exe)" }
+      ]
+    },
+    {
+      "key": "python",
+      "displayName": "Python",
+      "versions": [
+        { "key": "python-3.14", "displayName": "Python 3.14" },
+        { "key": "python-3.13", "displayName": "Python 3.13" },
+        { "key": "python-3.12", "displayName": "Python 3.12" },
+        { "key": "python-3.11", "displayName": "Python 3.11" },
+        { "key": "python-3.10", "displayName": "Python 3.10" }
+      ]
+    },
+    {
+      "key": "java",
+      "displayName": "Java",
+      "versions": [
+        { "key": "java-25", "displayName": "Java 25 (LTS)" },
+        { "key": "java-21", "displayName": "Java 21 (LTS)" },
+        { "key": "java-17", "displayName": "Java 17 (LTS)" },
+        { "key": "java-11", "displayName": "Java 11 (LTS)" },
+        { "key": "java-8", "displayName": "Java 8 (LTS)" }
+      ]
+    },
+    {
+      "key": "javascript",
+      "displayName": "JavaScript",
+      "versions": [
+        { "key": "es2025", "displayName": "ECMAScript 2025 (ES16)" },
+        { "key": "es2024", "displayName": "ECMAScript 2024 (ES15)" },
+        { "key": "es2023", "displayName": "ECMAScript 2023 (ES14)" },
+        { "key": "es2022", "displayName": "ECMAScript 2022 (ES13)" },
+        { "key": "es2015", "displayName": "ECMAScript 2015 (ES6)" },
+        { "key": "jscript-5.8-wsh", "displayName": "JScript 5.8 (Windows標準 cscript.exe / wscript.exe)" },
+        { "key": "jscript-net-jsc", "displayName": "JScript .NET (Windows標準 jsc.exe)" }
+      ]
+    },
+    {
+      "key": "cmd",
+      "displayName": "コマンドプロンプト (Batch)",
+      "versions": [
+        { "key": "cmd-win11", "displayName": "Windows 11 (cmd.exe)" },
+        { "key": "cmd-win10", "displayName": "Windows 10 (cmd.exe)" }
+      ]
+    },
+    {
+      "key": "powershell",
+      "displayName": "PowerShell",
+      "versions": [
+        { "key": "pwsh-7.5", "displayName": "PowerShell 7.5" },
+        { "key": "pwsh-7.4", "displayName": "PowerShell 7.4 (LTS)" },
+        { "key": "powershell-5.1", "displayName": "Windows PowerShell 5.1 (標準搭載)" }
+      ]
+    },
+    {
+      "key": "bash",
+      "displayName": "Bash",
+      "versions": [
+        { "key": "bash-5.2", "displayName": "GNU Bash 5.2" },
+        { "key": "bash-5.1", "displayName": "GNU Bash 5.1" },
+        { "key": "bash-4.4", "displayName": "GNU Bash 4.4" },
+        { "key": "bash-3.2", "displayName": "GNU Bash 3.2 (macOS標準)" }
+      ]
+    },
+    {
+      "key": "awk",
+      "displayName": "AWK",
+      "versions": [
+        { "key": "gawk-5.3", "displayName": "GNU AWK (gawk) 5.3" },
+        { "key": "gawk-5.2", "displayName": "GNU AWK (gawk) 5.2" },
+        { "key": "mawk-1.3", "displayName": "mawk 1.3.4" },
+        { "key": "nawk", "displayName": "nawk (BSD / One True AWK)" }
+      ]
+    }
+  ]
+}
